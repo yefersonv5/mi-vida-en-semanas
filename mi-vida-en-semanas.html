@@ -28,14 +28,29 @@
   label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
   .row.one{grid-template-columns:1fr}
+  .row > div{min-width:0}
   input[type=date],input[type=number],input[type=text],select{
-    width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:#0f1218;color:var(--txt);font:inherit
+    display:block;width:100%;max-width:100%;min-width:0;height:44px;margin:0;
+    padding:0 12px;border-radius:10px;border:1px solid var(--line);background-color:#0f1218;color:var(--txt);
+    font-family:inherit;font-size:16px;line-height:44px;
+    -webkit-appearance:none;appearance:none
   }
+  input[type=date]{text-align:left}
+  input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+  input[type=date]::-webkit-datetime-edit{padding:0}
+  select{
+    padding-right:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238b90a0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center
+  }
+  input::placeholder{color:#5d6272}
   input[type=range]{width:100%;accent-color:var(--acc)}
   .colors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   .colors div{text-align:center}
   .colors label{font-size:11px}
-  input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:none;padding:2px;cursor:pointer}
+  input[type=color]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;border:1px solid var(--line);border-radius:9px;background:none;padding:2px;cursor:pointer}
+  input[type=color]::-webkit-color-swatch-wrapper{padding:3px}
+  input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
   .chk{display:flex;align-items:center;gap:8px;color:var(--txt);font-size:14px;margin:6px 0 10px}
   .chk input{accent-color:var(--acc);width:16px;height:16px}
   .hidden{display:none}
@@ -136,7 +151,7 @@
             <label for="shape">Forma</label>
             <select id="shape">
               <option value="circle">Círculo</option>
-              <option value="round">Cuadrado redondeado</option>
+              <option value="round">Redondeado</option>
               <option value="square">Cuadrado</option>
             </select>
           </div>
